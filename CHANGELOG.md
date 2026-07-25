@@ -6,6 +6,13 @@ documentate in questo file.
 Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.0.0/) e il
 progetto aderisce al [Semantic Versioning](https://semver.org/lang/it/).
 
+## [1.0.0] - 2026-07-25
+
+Prima release stabile. Nessun cambiamento di codice rispetto alla 0.1.0: l'API
+pubblica è stata revisionata e viene congelata. Da qui in avanti ogni breaking
+change richiede una MAJOR, e ciò che viene rimosso passa prima da una
+deprecation in una MINOR.
+
 ## [0.1.0] - 2026-07-23
 
 ### Added
