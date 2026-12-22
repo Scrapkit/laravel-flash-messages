@@ -6,6 +6,13 @@ documentate in questo file.
 Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.0.0/) e il
 progetto aderisce al [Semantic Versioning](https://semver.org/lang/it/).
 
+## [Unreleased]
+
+### Fixed
+
+- I messaggi non vanno più persi dopo un redirect quando la sessione è salvata
+  in JSON (`session.serialization`, il default dello skeleton di Laravel 13).
+
 ## [1.0.0] - 2026-07-25
 
 Prima release stabile. Nessun cambiamento di codice rispetto alla 0.1.0: l'API

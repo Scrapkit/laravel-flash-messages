@@ -85,7 +85,8 @@ final class FlashManager
     }
 
     /**
-     * The flashed messages as a collection of DTOs.
+     * The flashed messages as a collection of DTOs. A session stored as JSON
+     * gives them back as arrays; anything else is ignored.
      *
      * @return Collection<int, FlashMessage>
      */
@@ -95,6 +96,7 @@ final class FlashManager
         $messages = is_array($existing) ? $existing : [];
 
         return collect($messages)
+            ->map(static fn (mixed $message): mixed => is_array($message) ? FlashMessage::fromArray($message) : $message)
             ->filter(static fn (mixed $message): bool => $message instanceof FlashMessage)
             ->values();
     }
