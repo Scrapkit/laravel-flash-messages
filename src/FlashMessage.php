@@ -40,6 +40,38 @@ final readonly class FlashMessage implements Arrayable, JsonSerializable, String
     ) {}
 
     /**
+     * Rebuild a message from its {@see toArray()} form, which is what a session
+     * stored as JSON gives back. Null when the data does not describe a
+     * message.
+     *
+     * @internal
+     *
+     * @param  array<mixed>  $data
+     */
+    public static function fromArray(array $data): ?self
+    {
+        $level = $data['level'] ?? null;
+        $key = $data['key'] ?? null;
+        $replacements = $data['replacements'] ?? null;
+        $count = $data['count'] ?? null;
+        $context = $data['context'] ?? [];
+        $dismissible = $data['dismissible'] ?? true;
+        $id = $data['id'] ?? null;
+
+        if (! is_string($level) || ! is_string($key) || ! is_array($replacements)
+            || ! (is_int($count) || $count === null)
+            || ! is_array($context)
+            || ! is_bool($dismissible)
+            || ! (is_string($id) || $id === null)) {
+            return null;
+        }
+
+        /** @var array<string, int|string> $replacements */
+        /** @var array<string, int|string|null> $context */
+        return new self($level, $key, $replacements, $count, $context, $dismissible, $id);
+    }
+
+    /**
      * Resolve the translation now, in the current locale. Never throws: a
      * missing key degrades to the key string itself.
      */
